@@ -7,9 +7,9 @@
 <a href="https://www.tampermonkey.net/"><img src="https://img.shields.io/badge/platform-Tampermonkey-d9682f?style=flat-square&labelColor=555" alt="platform"></a>
 <a href="https://greasyfork.org/scripts/608305-100fzada"><img src="https://img.shields.io/badge/install-GreasyFork-5fa80f?style=flat-square&labelColor=555" alt="install"></a>
 <a href="https://github.com/foltzbr/100FZADA/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Chrome-extension-4285f4?style=flat-square&labelColor=555&logo=googlechrome&logoColor=white" alt="Chrome"></a>
-<a href="https://greasyfork.org/scripts/608305-100fzada"><img src="https://img.shields.io/greasyfork/dt/608305?style=flat-square&label=instalações&color=d6ff2e&labelColor=555" alt="instalações"></a>
+<a href="https://greasyfork.org/scripts/608305-100fzada"><img src="https://img.shields.io/greasyfork/dt/608305?style=flat-square&label=instala%C3%A7%C3%B5es&color=d6ff2e&labelColor=555" alt="instalações"></a>
 <a href="https://github.com/foltzbr/100FZADA/tree/main/extensao/test"><img src="https://img.shields.io/badge/testes-175_passing-2ea44f?style=flat-square&labelColor=555" alt="testes"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/licença-MIT_%2B_Commons_Clause-ffb000?style=flat-square&labelColor=555" alt="licença"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT_%2B_Commons_Clause-ffb000?style=flat-square&labelColor=555" alt="licença"></a>
 <a href="https://github.com/foltzbr/100FZADA"><img src="https://img.shields.io/badge/idiomas-PT_%C2%B7_EN_%C2%B7_ES-ff4a2f?style=flat-square&labelColor=555" alt="idiomas"></a>
 <a href="https://github.com/foltzbr/100FZADA/stargazers"><img src="https://img.shields.io/github/stars/foltzbr/100FZADA?style=flat-square&labelColor=555&color=d6ff2e" alt="stars"></a>
 </p>
