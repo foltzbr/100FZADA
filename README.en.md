@@ -1,16 +1,49 @@
-[Português (Brasil)](README.md) · **English** · [Español](README.es.md)
+<p align="center"><a href="README.md">Português (Brasil)</a> · <b>English</b> · <a href="README.es.md">Español</a></p>
 
-![100FZADA](imagens/capa.png)
+<p align="center"><img src="imagens/banner.svg" alt="100FZADA" width="100%"></p>
 
-# 100FZADA
+<p align="center">
+<a href="https://github.com/foltzbr/100FZADA/releases"><img src="https://img.shields.io/badge/version-0.26.1-0b0c09?style=flat-square&labelColor=555" alt="version"></a>
+<a href="https://www.tampermonkey.net/"><img src="https://img.shields.io/badge/platform-Tampermonkey-d9682f?style=flat-square&labelColor=555" alt="platform"></a>
+<a href="https://greasyfork.org/scripts/608305-100fzada"><img src="https://img.shields.io/badge/install-GreasyFork-5fa80f?style=flat-square&labelColor=555" alt="install"></a>
+<a href="https://github.com/foltzbr/100FZADA/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Chrome-extension-4285f4?style=flat-square&labelColor=555&logo=googlechrome&logoColor=white" alt="Chrome"></a>
+<a href="https://greasyfork.org/scripts/608305-100fzada"><img src="https://img.shields.io/greasyfork/dt/608305?style=flat-square&label=installs&color=d6ff2e&labelColor=555" alt="installs"></a>
+<a href="https://github.com/foltzbr/100FZADA/tree/main/extensao/test"><img src="https://img.shields.io/badge/tests-175_passing-2ea44f?style=flat-square&labelColor=555" alt="tests"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT_%2B_Commons_Clause-ffb000?style=flat-square&labelColor=555" alt="license"></a>
+<a href="https://github.com/foltzbr/100FZADA"><img src="https://img.shields.io/badge/languages-PT_%C2%B7_EN_%C2%B7_ES-ff4a2f?style=flat-square&labelColor=555" alt="languages"></a>
+<a href="https://github.com/foltzbr/100FZADA/stargazers"><img src="https://img.shields.io/github/stars/foltzbr/100FZADA?style=flat-square&labelColor=555&color=d6ff2e" alt="stars"></a>
+</p>
 
-**Unofficial** helper for [100pracada](https://100pracada.thefenomeno.com/), the football auction game: auction, mini auction, trades, lineup and match. Works with Brazilian Football, European Football, Kings League and The Greatest, with 5, 7 or 11-a-side teams. The game itself is in Portuguese; the panel speaks PT, EN and ES. *by foltz*
+<p align="center"><b>Unofficial</b> helper for <a href="https://100pracada.thefenomeno.com/">100pracada</a>, the football auction game.<br>Brazilian, European, Kings League and The Greatest, with 5, 7 or 11-a-side teams. The game is in Portuguese. <i>by foltz</i></p>
 
-## The panel
+<p align="center">
+<a href="https://update.greasyfork.org/scripts/608305/100FZADA.user.js"><img src="https://img.shields.io/badge/%E2%9A%A1%20Install%20from%20Greasy%20Fork-d6ff2e?style=for-the-badge" alt="⚡ Install from Greasy Fork"></a>
+<a href="https://github.com/foltzbr/100FZADA/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/%F0%9F%93%A6%20Download%20the%20extension%20(ZIP)-0b0c09?style=for-the-badge" alt="📦 Download the extension (ZIP)"></a>
+</p>
 
-| Auction | Before the match | Live |
-|---|---|---|
-| ![Auction](imagens/painel-leilao.png) | ![Team checked](imagens/painel-escalacao.png) | ![Match](imagens/painel-partida.png) |
+## 🎬 In action
+
+<p align="center"><img src="imagens/demo.gif" alt="🎬 In action" width="360"></p>
+
+## ✨ What it does
+
+| Part | How it helps |
+|---|---|
+| 🔨 **Auction** | Bids at the second you choose, up to the limit |
+| 🛡️ **Safeguards** | No bid if it cannot read the position, and never out of position |
+| 🔁 **Market and trades** | Finds the swap that improves your team the most |
+| ✅ **Team checked** | Reviews your lineup before every match |
+| 🧠 **Live tactics** | Changes mentality by score and minute |
+| 📈 **History** | Tunes how matches start from your own results |
+
+## 🗺️ A room from start to finish
+
+```mermaid
+flowchart LR
+  A["Room"] --> B["Auction"] --> C["Mini auction and trades"] --> D["Team checked"] --> E["Match"] --> F["History"]
+  classDef volt fill:#d6ff2e,stroke:#0b0c09,color:#0b0c09;
+  class D volt;
+```
 
 ## How to download
 
@@ -18,8 +51,8 @@ Pick **one** of the two ways. Do not use both at once, or you will get two panel
 
 ### Option 1: Tampermonkey (easiest)
 
-1. Install [Tampermonkey](https://www.tampermonkey.net/). On Chrome and Edge, open the Tampermonkey extension details and turn on **Allow user scripts** (or **Developer mode** in `chrome://extensions`).
-2. Install the script: **[100fzada.user.js](https://raw.githubusercontent.com/foltzbr/100FZADA/main/userscript/100fzada.user.js)** and click **Install**.
+1. Install [Tampermonkey](https://www.tampermonkey.net/). On Chrome, Edge and Brave, open the Tampermonkey extension details and turn on **Allow user scripts** (or **Developer mode** in `chrome://extensions`).
+2. Open the **[Greasy Fork page](https://greasyfork.org/scripts/608305-100fzada)** and click **Install this script** (or use the [direct link](https://update.greasyfork.org/scripts/608305/100FZADA.user.js)).
 3. Open or reload the game. The panel shows up when you join a room.
 
 Violentmonkey works too.
@@ -101,6 +134,10 @@ node --test "test/*.test.js"
 node ferramentas/simula.js              # simulated auctions: 0.25 vs current
 node ferramentas/monta-userscript.js    # builds the userscript
 ```
+
+## 💚 Enjoying it?
+
+Leave a ⭐ on the repository and report what broke in [Issues](https://github.com/foltzbr/100FZADA/issues).
 
 ## License
 
