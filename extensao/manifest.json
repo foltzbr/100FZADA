@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "100FZADA",
+  "version": "0.26.1",
+  "background": { "service_worker": "src/background.js" },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "description": "Leilão, mercado, escalação e partida do 100pracada, no Brasileiro, Europeu, Kings League e Os Maiores. by foltz",
+  "author": "foltz",
+  "content_scripts": [
+    {
+      "matches": ["https://100pracada.thefenomeno.com/*"],
+      "js": [
+        "src/engine.js",
+        "src/page.js",
+        "src/ranking.js",
+        "src/formations.js",
+        "src/auction.js",
+        "src/market.js",
+        "src/tactic.js",
+        "src/view.js",
+        "src/panel.js",
+        "src/i18n.js",
+        "src/history.js",
+        "src/ui.js",
+        "src/update.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

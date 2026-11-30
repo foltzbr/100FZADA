@@ -1,0 +1,221 @@
+(function () {
+  const ENTRIES = [
+    ['Leilão', 'Auction', 'Subasta'], ['Minileilão', 'Mini auction', 'Minisubasta'], ['Trocas', 'Trades', 'Cambios'],
+    ['Escalação', 'Lineup', 'Alineación'], ['Pré-jogo', 'Pre-match', 'Previa'], ['Ao vivo', 'Live', 'En vivo'],
+    ['Recolher', 'Collapse', 'Plegar'], ['Dar esse lance', 'Place this bid', 'Hacer esta puja'],
+    ['Meu time', 'My team', 'Mi equipo'], ['Sugestão', 'Suggestion', 'Sugerencia'],
+    ['Analisar', 'Analyze', 'Analizar'], ['Aplicar', 'Apply', 'Aplicar'], ['Aplicar postura', 'Apply mentality', 'Aplicar postura'],
+    ['Leilão automático', 'Auto auction', 'Subasta automática'], ['Mercado automático', 'Auto market', 'Mercado automático'],
+    ['Tática automática', 'Auto tactics', 'Táctica automática'],
+    ['Analisar mexe no time e cancela o seu "Pronto".', 'Analyzing moves your team and cancels your "Ready".', 'Analizar mueve tu equipo y cancela tu "Listo".'],
+    ['Estilo de jogo', 'Play style', 'Estilo de juego'], ['Enviar', 'Send', 'Enviar'],
+    ['Em destaque: muda de posição', 'Highlighted: changes position', 'Resaltado: cambia de posición'],
+    ['Toque em dois jogadores para trocar', 'Tap two players to swap', 'Toca dos jugadores para cambiarlos'],
+    ['Atacar', 'Attack', 'Atacar'], ['Equilibrado', 'Balanced', 'Equilibrado'], ['Defender', 'Defend', 'Defender'],
+    ['Pressão total', 'All-out press', 'Presión total'],
+    ['Jogo equilibrado', 'Balanced play', 'Juego equilibrado'], ['Toque de bola', 'Possession', 'Toque'],
+    ['Contra-ataque', 'Counter-attack', 'Contraataque'], ['Bola longa', 'Long ball', 'Balón largo'],
+    ['Jogo pelas pontas', 'Wing play', 'Juego por las bandas'], ['Chute de fora', 'Long shots', 'Tiros lejanos'],
+    ['LEILÃO', 'AUCTION', 'SUBASTA'], ['MERCADO', 'MARKET', 'MERCADO'], ['TÁTICA', 'TACTICS', 'TÁCTICA'],
+    ['tela mudou', 'the screen changed', 'la pantalla cambió'],
+    ['a formação não mudou', 'the formation did not change', 'la formación no cambió'],
+    ['o estilo não mudou', 'the style did not change', 'el estilo no cambió'],
+    ['a postura não mudou', 'the mentality did not change', 'la postura no cambió'],
+    ['Esperando o próximo jogador…', 'Waiting for the next player…', 'Esperando al próximo jugador…'],
+    ['Sem vaga para a posição', 'No open spot for this position', 'Sin hueco para esa posición'],
+    ['O jogo não permite lance agora', 'The game does not allow bids now', 'El juego no permite pujar ahora'],
+    ['Marcado como fraco', 'Marked as weak', 'Marcado como flojo'],
+    ['Craque na lista', 'Star on the list', 'Crack en la lista'],
+    ['Bom jogador na lista', 'Good player on the list', 'Buen jugador en la lista'],
+    ['Fora da lista, no fim do leilão', 'Not on the list, auction ending', 'Fuera de la lista, fin de la subasta'],
+    ['Fora da lista', 'Not on the list', 'Fuera de la lista'],
+    ['Fora da lista: guardando dinheiro', 'Not on the list: saving money', 'Fuera de la lista: guardando dinero'],
+    ['Nota de craque', 'Star rating', 'Nota de crack'],
+    ['Nota boa', 'Good rating', 'Buena nota'],
+    ['Nota média', 'Average rating', 'Nota media'],
+    ['Nota baixa, no fim do leilão', 'Low rating, auction ending', 'Nota baja, fin de la subasta'],
+    ['Nota baixa', 'Low rating', 'Nota baja'],
+    ['Abaixo da média: guardando dinheiro', 'Below average: saving money', 'Bajo la media: guardando dinero'],
+    ['Craque', 'Star', 'Crack'],
+    ['Bom', 'Good', 'Bueno'],
+    ['Fraco', 'Weak', 'Flojo'],
+    ['Marque este jogador', 'Tag this player', 'Marca este jugador'],
+    ['Notas escondidas: posições escolhidas pela força estimada', 'Hidden ratings: positions chosen by estimated strength', 'Notas ocultas: posiciones elegidas por fuerza estimada'],
+    ['Craque, com nota escondida', 'Star player, hidden rating', 'Crack, con nota oculta'],
+    ['Você está na frente', 'You are winning the bid', 'Vas ganando la puja'],
+    ['Time completo', 'Team is full', 'Equipo completo'],
+    ['Não dá para dar lance agora', 'Cannot bid right now', 'No se puede pujar ahora'],
+    ['Não vale dar lance', 'Not worth bidding', 'No vale la pena pujar'],
+    ['Aguardando o preço', 'Waiting for the price', 'Esperando el precio'],
+    ['Nenhuma troca melhora o seu time', 'No swap improves your team', 'Ningún cambio mejora tu equipo'],
+    ['Nenhuma troca melhora o seu time agora.', 'No trade improves your team right now.', 'Ningún cambio mejora tu equipo ahora.'],
+    ['Você lidera um jogador nesta rodada', 'You lead on a player this round', 'Vas ganando un jugador en esta ronda'],
+    ['Notas escondidas: escolha você', 'Hidden ratings: you choose', 'Notas ocultas: elige tú'],
+    ['Trocas: você decide, eu mostro as melhores.', 'Trades: you decide, I show the best ones.', 'Cambios: tú decides, yo muestro los mejores.'],
+    ['Não consegui enviar a proposta.', 'Could not send the offer.', 'No pude enviar la propuesta.'],
+    ['O jogo não aceitou esse lance.', 'The game did not accept that bid.', 'El juego no aceptó esa puja.'],
+    ['Sem notas para comparar', 'No ratings to compare', 'Sin notas para comparar'],
+    ['Não muda a nota do time', 'Team rating stays the same', 'La nota del equipo no cambia'],
+    ['Notas escondidas: ajustei só as posições; estilo e postura ficam como você escolheu',
+      'Hidden ratings: only positions adjusted; style and mentality stay as you chose',
+      'Notas ocultas: solo ajusté las posiciones; estilo y postura quedan como elegiste'],
+    ['Sem nota do rival para comparar', 'No rival rating to compare', 'Sin nota del rival para comparar'],
+    ['Não deu tempo de testar todas as opções.', 'No time to test every option.', 'No dio tiempo a probar todas las opciones.'],
+    ['Atenção: não consegui devolver o time como estava.', 'Warning: could not restore your team.', 'Atención: no pude dejar el equipo como estaba.'],
+    ['Clique em Analisar ou mude o time aqui.', 'Click Analyze or change your team here.', 'Haz clic en Analizar o cambia tu equipo aquí.'],
+    ['Calculando a prévia…', 'Building the preview…', 'Calculando la vista previa…'],
+    ['Dar lance quando faltar', 'Bid when the clock shows', 'Pujar cuando falten'],
+    ['Com 1 s o lance pode chegar tarde.', 'At 1 s the bid may arrive late.', 'Con 1 s la puja puede llegar tarde.'],
+    ['Prévia: o jogo só muda quando você clicar em Aplicar.', 'Preview: the game only changes when you click Apply.', 'Vista previa: el juego solo cambia al pulsar Aplicar.'],
+    ['O estilo é testado quando você aplicar.', 'The style is tested when you apply.', 'El estilo se prueba al aplicar.'],
+    ['Analisar é só uma prévia. Aplicar mexe no time e cancela o seu "Pronto".', 'Analyze is only a preview. Apply moves your team and cancels your "Ready".', 'Analizar es solo una vista previa. Aplicar mueve tu equipo y cancela tu "Listo".'],
+    ['não conheço as vagas dessa formação', 'unknown formation layout', 'no conozco los puestos de esa formación'],
+    ['Aplicando…', 'Applying…', 'Aplicando…'],
+    ['Aplicado. Confira e confirme o Pronto.', 'Applied. Check it and confirm Ready.', 'Aplicado. Revisa y confirma Listo.'],
+    ['Apliquei, mas não consegui posicionar todos.', 'Applied, but some players could not be placed.', 'Apliqué, pero no pude colocar a todos.'],
+    ['Mudando a formação…', 'Changing formation…', 'Cambiando la formación…'],
+    ['Mudando a postura…', 'Changing mentality…', 'Cambiando la postura…'],
+    ['Mudando o estilo…', 'Changing style…', 'Cambiando el estilo…'],
+    ['Trocando…', 'Swapping…', 'Cambiando…'],
+    ['O jogo não aceitou essa troca.', 'The game did not accept that swap.', 'El juego no aceptó ese cambio.'],
+    ['Aplicando postura…', 'Applying mentality…', 'Aplicando postura…'],
+    ['Dando o lance…', 'Placing the bid…', 'Pujando…'],
+    ['Sem partida sua em andamento.', 'You have no match in progress.', 'No tienes partido en juego.'],
+    ['{r}; no limite por jogador', '{r}; at the per-player limit', '{r}; en el límite por jugador'],
+    ['{r}; posição acabando', '{r}; position running out', '{r}; quedan pocos en la posición'],
+    ['{r}; você tem mais dinheiro que os rivais', '{r}; you have more money than rivals', '{r}; tienes más dinero que los rivales'],
+    ['Força estimada pelo ranking: você {n} × rival {m}', 'Estimated strength: you {n} × rival {m}', 'Fuerza estimada: tú {n} × rival {m}'],
+    ['{form} · força estimada {n}', '{form} · estimated strength {n}', '{form} · fuerza estimada {n}'],
+    ['{r}; restam poucas chances', '{r}; few chances left', '{r}; quedan pocas oportunidades'],
+    ['Melhor que {n}% dos que já passaram', 'Better than {n}% of those seen', 'Mejor que el {n}% de los vistos'],
+    ['Você está na frente (R$ {n})', 'You are winning (R$ {n})', 'Vas ganando (R$ {n})'],
+    ['Vale cobrir (está R$ {n})', 'Worth bidding (now R$ {n})', 'Vale la pena pujar (va R$ {n})'],
+    ['Passou do teto (está R$ {n})', 'Over your limit (now R$ {n})', 'Pasó tu tope (va R$ {n})'],
+    ['{name} colocado em {pos}.', '{name} placed at {pos}.', '{name} colocado en {pos}.'],
+    ['Coloque {name} em {pos}.', 'Place {name} at {pos}.', 'Pon a {name} en {pos}.'],
+    ['Parei o leilão automático: {e}.', 'Auto auction stopped: {e}.', 'Subasta automática detenida: {e}.'],
+    ['Parei o mercado automático: {e}.', 'Auto market stopped: {e}.', 'Mercado automático detenido: {e}.'],
+    ['Parei: {e}. Confira o seu time.', 'Stopped: {e}. Check your team.', 'Me detuve: {e}. Revisa tu equipo.'],
+    ['Rodada {n} de {m} · {s}s', 'Round {n} of {m} · {s}s', 'Ronda {n} de {m} · {s}s'],
+    ['Rodada {n} de {m}', 'Round {n} of {m}', 'Ronda {n} de {m}'],
+    ['Entra {name} (+{n})', 'In: {name} (+{n})', 'Entra {name} (+{n})'],
+    ['Sai {name} ({pos})', 'Out: {name} ({pos})', 'Sale {name} ({pos})'],
+    ['Vale aceitar: seu time ganha {n}', 'Worth accepting: your team gains {n}', 'Vale aceptar: tu equipo gana {n}'],
+    ['Melhor recusar: seu time perde {n}', 'Better refuse: your team loses {n}', 'Mejor rechazar: tu equipo pierde {n}'],
+    ['{name}: você recebe {a} e dá {b}', '{name}: you get {a} and give {b}', '{name}: recibes {a} y das {b}'],
+    ['{name}: pegar {want}', '{name}: get {want}', '{name}: pedir {want}'],
+    ['dando {give} + R$ {n} · +{g}', 'giving {give} + R$ {n} · +{g}', 'dando {give} + R$ {n} · +{g}'],
+    ['Enviando para {name}…', 'Sending to {name}…', 'Enviando a {name}…'],
+    ['Proposta enviada para {name}.', 'Offer sent to {name}.', 'Propuesta enviada a {name}.'],
+    ['O jogo recusou {form}. Analise de novo.', 'The game refused {form}. Analyze again.', 'El juego rechazó {form}. Analiza de nuevo.'],
+    ['O jogo recusou {form}.', 'The game refused {form}.', 'El juego rechazó {form}.'],
+    ['{n}s', '{n}s', '{n}s'],
+    ['Tática automática: {p}…', 'Auto tactics: {p}…', 'Táctica automática: {p}…'],
+    ['● AUTOMÁTICO LIGADO: {list}', '● AUTO ON: {list}', '● AUTOMÁTICO ACTIVADO: {list}'],
+    ['Mata-mata: perder elimina.', 'Knockout: lose and you are out.', 'Eliminatoria: si pierdes, quedas fuera.'],
+    ['Precisa vencer: você está atrás e restam poucos jogos.', 'Must win: you are behind with few games left.', 'Hay que ganar: vas atrás y quedan pocos partidos.'],
+    ['Empate já garante a sua posição.', 'A draw secures your position.', 'Un empate asegura tu posición.'],
+    ['Posição garantida: este jogo você pode perder.', 'Position secured: you can afford to lose this one.', 'Posición asegurada: puedes perder este partido.'],
+    ['Sem chance de alcançar: este jogo não muda nada.', 'Out of reach: this game changes nothing.', 'Sin opciones: este partido no cambia nada.'],
+    ['Pontos corridos: some pontos. Perdendo por 2 no fim, protejo o saldo.', 'League: collect points. Two down late, I protect goal difference.', 'Liga: suma puntos. Perdiendo por 2 al final, protejo la diferencia de goles.'],
+    ['Trocas automáticas', 'Auto trades', 'Cambios automáticos'],
+    ['TROCAS', 'TRADES', 'CAMBIOS'],
+    ['um rival também precisa dele', 'a rival needs this player too', 'un rival también lo necesita'],
+    ['Você ainda precisa de goleiro', 'You still need a goalkeeper', 'Todavía necesitas portero'],
+    ['só encaixa improvisado', 'only fits out of position', 'solo encaja improvisado'],
+    ['Aplicar no jogo', 'Apply in game', 'Aplicar en el juego'],
+    ['Ajustar tática agora', 'Adjust tactics now', 'Ajustar táctica ahora'],
+    ['Aplicado no jogo.', 'Applied in game.', 'Aplicado en el juego.'],
+    ['Prévia: o jogo ainda não mudou.', 'Preview: the game has not changed yet.', 'Vista previa: el juego aún no cambió.'],
+    ['Sem goleiro: {name} está no gol. O jogo não deixa tirar; troque no minileilão.', 'No goalkeeper: {name} is in goal. The game will not let you move him; replace him in the mini auction.', 'Sin portero: {name} está en la portería. El juego no deja sacarlo; cámbialo en la minisubasta.'],
+    ['{name} fora de posição em {pos}', '{name} out of position at {pos}', '{name} fuera de posición en {pos}'],
+    ['{name} improvisado em {pos}', '{name} makeshift at {pos}', '{name} improvisado en {pos}'],
+    ['{s}′ postura {p}', '{s}′ mentality {p}', '{s}′ postura {p}'],
+    ['{s}′ estilo {p}', '{s}′ style {p}', '{s}′ estilo {p}'],
+    ['{s}′ formação {p}', '{s}′ formation {p}', '{s}′ formación {p}'],
+    ['Aplicar no jogo monta o time. Analisar só mostra a ideia.', 'Apply in game sets up the team. Analyze only shows the idea.', 'Aplicar en el juego arma el equipo. Analizar solo muestra la idea.'],
+    ['Confira e confirme o Pronto.', 'Check it and confirm Ready.', 'Revisa y confirma Listo.'],
+    ['o time ainda não carregou', 'the team has not loaded yet', 'el equipo aún no cargó'],
+    ['Colocação automática', 'Auto placement', 'Colocación automática'],
+    ['Formação automática', 'Auto formation', 'Formación automática'],
+    ['COLOCAÇÃO', 'PLACEMENT', 'COLOCACIÓN'],
+    ['FORMAÇÃO', 'FORMATION', 'FORMACIÓN'],
+    ['formação {p}', 'formation {p}', 'formación {p}'],
+    ['Time conferido', 'Team checked', 'Equipo revisado'],
+    ['Existe escalação melhor: {p}', 'A better lineup exists: {p}', 'Hay una alineación mejor: {p}'],
+    ['Formação automática: {p}. Confira e confirme o Pronto.', 'Auto formation: {p}. Check it and confirm Ready.', 'Formación automática: {p}. Revisa y confirma Listo.'],
+    ['Passar automático', 'Auto pass', 'Pasar automático'],
+    ['PASSAR', 'PASS', 'PASAR'],
+    ['Passei este jogador', 'Passed on this player', 'Pasé este jugador'],
+    ['Nível automático: {t}', 'Auto level: {t}', 'Nivel automático: {t}'],
+    ['Ajustar', 'Adjust', 'Ajustar'],
+    ['Fechar', 'Close', 'Cerrar'],
+    ['Regular', 'Average', 'Regular'],
+    ['Reserva', 'Backup', 'Suplente'],
+    ['Jogador regular', 'Average player', 'Jugador regular'],
+    ['Jogador regular, no fim do leilão', 'Average player, auction ending', 'Jugador regular, fin de la subasta'],
+    ['Pela minha classificação: a nota está escondida', 'From my own ranking: the rating is hidden', 'Según mi clasificación: la nota está oculta'],
+    ['Histórico: {g} jogos · {v}V {e}E {d}D · gols {a}×{b}', 'History: {g} games · {v}W {e}D {d}L · goals {a}×{b}', 'Historial: {g} partidos · {v}G {e}E {d}P · goles {a}×{b}'],
+    ['Não li a posição: sem lance', 'Could not read the position: no bid', 'No pude leer la posición: sin puja'],
+    ['Esperando alguém da posição', 'Waiting for a natural fit', 'Esperando a alguien de la posición'],
+    ['Guardando vaga para um craque', 'Saving a spot for a star', 'Guardando un puesto para un crack'],
+    ['Jogador regular: o jogo preenche de graça', 'Average player: the game fills this spot for free', 'Jugador regular: el juego llena el puesto gratis'],
+    ['Postura sugerida: {p}', 'Suggested mentality: {p}', 'Postura sugerida: {p}'],
+    ['{n} × {m} aos {s}′', '{n} × {m} at {s}′', '{n} × {m} al {s}′'],
+    ['Você {n} × rival {m}', 'You {n} × rival {m}', 'Tú {n} × rival {m}'],
+    ['{form} · nota {n} (era {m})', '{form} · rating {n} (was {m})', '{form} · nota {n} (era {m})'],
+    ['{form} · encaixe {n}%', '{form} · position fit {n}%', '{form} · encaje {n}%'],
+    ['{style} ({n}/99) · postura {p}', '{style} ({n}/99) · mentality {p}', '{style} ({n}/99) · postura {p}'],
+    ['{style} · postura {p}', '{style} · mentality {p}', '{style} · postura {p}'],
+    ['{name} · {pos} · nota escondida', '{name} · {pos} · hidden rating', '{name} · {pos} · nota oculta'],
+    ['{name} · {pos} · nota {n}', '{name} · {pos} · rating {n}', '{name} · {pos} · nota {n}'],
+    ['{a} · {p} ({n}′)', '{a} · {p} ({n}′)', '{a} · {p} ({n}′)'],
+    ['{a} + {b}', '{a} + {b}', '{a} + {b}'],
+    ['{form} Tudo ou nada', '{form} All or nothing', '{form} Todo o nada'],
+    ['{form} Retranca', '{form} Park the bus', '{form} Cerrojo'],
+    ['{form} Padrão', '{form} Standard', '{form} Estándar'],
+    ['{form} Ofensivo', '{form} Attacking', '{form} Ofensivo'],
+    ['{form} Contenção', '{form} Holding', '{form} Contención'],
+    ['{form} Equilibrado', '{form} Balanced', '{form} Equilibrado'],
+    ['{form} Losango', '{form} Diamond', '{form} Rombo'],
+  ];
+
+  const LANGUAGES = ['pt', 'en', 'es'];
+  const TYPES = { n: '[\\d.,]+', m: '[\\d.,]+', s: '[\\d.,]+', g: '\\d+', form: '\\d(?:-\\d)+' };
+  const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+  const exact = new Map();
+  const patterns = [];
+  for (const entry of ENTRIES) {
+    const parts = entry[0].split(/\{(\w+)\}/);
+    if (parts.length === 1) {
+      exact.set(entry[0], entry);
+      continue;
+    }
+    const names = parts.filter((_, i) => i % 2);
+    const source = parts.map((part, i) => (i % 2 ? `(${TYPES[part] ?? '.+?'})` : escape(part))).join('');
+    patterns.push({ regex: new RegExp(`^${source}$`), names, entry });
+  }
+  const known = new Set(ENTRIES.map(([pt]) => pt));
+
+  function line(text, column) {
+    const fixed = exact.get(text);
+    if (fixed) return fixed[column];
+    for (const { regex, names, entry } of patterns) {
+      const found = text.match(regex);
+      if (!found) continue;
+      const values = Object.fromEntries(names.map((name, i) => [name, line(found[i + 1], column)]));
+      return entry[column].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+    }
+    return text;
+  }
+
+  function translate(lang, text) {
+    const column = LANGUAGES.indexOf(lang);
+    if (column <= 0) return text;
+    return String(text).split('\n').map((part) => line(part, column)).join('\n');
+  }
+
+  globalThis.PracadaI18n = { translate, has: (key) => known.has(key), languages: LANGUAGES };
+  if (typeof module !== 'undefined') module.exports = globalThis.PracadaI18n;
+})();
