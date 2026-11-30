@@ -1,6 +1,6 @@
 [Português (Brasil)](README.md) | English | [Español](README.es.md)
 
-<img src="imagens/banner.svg" alt="100FZADA" width="100%">
+<img src="imagens/capa-animada.svg" alt="100FZADA" width="100%">
 
 <a href="https://github.com/foltzbr/100FZADA/releases"><img src="https://img.shields.io/badge/version-0.26.1-0b0c09?style=flat-square&labelColor=555" alt="version 0.26.1"></a>
 <a href="https://www.tampermonkey.net/"><img src="https://img.shields.io/badge/platform-Tampermonkey-d9682f?style=flat-square&labelColor=555" alt="platform Tampermonkey"></a>
