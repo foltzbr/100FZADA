@@ -1,80 +1,59 @@
-<p align="center"><a href="README.md">Português (Brasil)</a> · <a href="README.en.md">English</a> · <b>Español</b></p>
+[Português (Brasil)](README.md) | [English](README.en.md) | Español
 
-<p align="center"><img src="imagens/banner.svg" alt="100FZADA" width="100%"></p>
+<img src="imagens/banner.svg" alt="100FZADA" width="100%">
 
-<p align="center">
-<a href="https://github.com/foltzbr/100FZADA/releases"><img src="https://img.shields.io/badge/version-0.26.1-0b0c09?style=flat-square&labelColor=555" alt="version"></a>
-<a href="https://www.tampermonkey.net/"><img src="https://img.shields.io/badge/platform-Tampermonkey-d9682f?style=flat-square&labelColor=555" alt="platform"></a>
-<a href="https://greasyfork.org/scripts/608305-100fzada"><img src="https://img.shields.io/badge/install-GreasyFork-5fa80f?style=flat-square&labelColor=555" alt="install"></a>
-<a href="https://github.com/foltzbr/100FZADA/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Chrome-extension-4285f4?style=flat-square&labelColor=555&logo=googlechrome&logoColor=white" alt="Chrome"></a>
-<a href="https://greasyfork.org/scripts/608305-100fzada"><img src="https://img.shields.io/greasyfork/dt/608305?style=flat-square&label=instalaciones&color=d6ff2e&labelColor=555" alt="instalaciones"></a>
-<a href="https://github.com/foltzbr/100FZADA/tree/main/extensao/test"><img src="https://img.shields.io/badge/pruebas-175_passing-2ea44f?style=flat-square&labelColor=555" alt="pruebas"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT_%2B_Commons_Clause-ffb000?style=flat-square&labelColor=555" alt="licencia"></a>
-<a href="https://github.com/foltzbr/100FZADA"><img src="https://img.shields.io/badge/idiomas-PT_%C2%B7_EN_%C2%B7_ES-ff4a2f?style=flat-square&labelColor=555" alt="idiomas"></a>
-<a href="https://github.com/foltzbr/100FZADA/stargazers"><img src="https://img.shields.io/github/stars/foltzbr/100FZADA?style=flat-square&labelColor=555&color=d6ff2e" alt="stars"></a>
-</p>
+<a href="https://github.com/foltzbr/100FZADA/releases"><img src="https://img.shields.io/badge/version-0.26.1-0b0c09?style=flat-square&labelColor=555" alt="version 0.26.1"></a>
+<a href="https://www.tampermonkey.net/"><img src="https://img.shields.io/badge/platform-Tampermonkey-d9682f?style=flat-square&labelColor=555" alt="platform Tampermonkey"></a>
+<a href="https://greasyfork.org/scripts/608305-100fzada"><img src="https://img.shields.io/badge/install-GreasyFork-5fa80f?style=flat-square&labelColor=555" alt="install from Greasy Fork"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT_%2B_Commons_Clause-ffb000?style=flat-square&labelColor=555" alt="licencia MIT con Commons Clause"></a>
 
-<p align="center">Ayudante <b>no oficial</b> para <a href="https://100pracada.thefenomeno.com/">100pracada</a>, el juego de subasta de fútbol.<br>Brasileño, Europeo, Kings League y Los Mejores, con equipos de 5, 7 u 11. El juego está en portugués. <i>by foltz</i></p>
+<img src="imagens/demo.gif" alt="El panel de 100FZADA en la subasta, la alineación y el partido" align="right" width="270">
 
-<p align="center">
-<a href="https://update.greasyfork.org/scripts/608305/100FZADA.user.js"><img src="https://img.shields.io/badge/%E2%9A%A1%20Instalar%20desde%20Greasy%20Fork-d6ff2e?style=for-the-badge" alt="⚡ Instalar desde Greasy Fork"></a>
-<a href="https://github.com/foltzbr/100FZADA/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/%F0%9F%93%A6%20Descargar%20la%20extensi%C3%B3n%20(ZIP)-0b0c09?style=for-the-badge" alt="📦 Descargar la extensión (ZIP)"></a>
-</p>
+Un ayudante para [100pracada](https://100pracada.thefenomeno.com/), el juego de subasta de fútbol. Sigue la subasta contigo, revisa tu equipo antes de cada partido y ajusta la táctica mientras rueda el balón. Funciona en las salas Brasileña, Europea, Kings League y Los Mejores, con equipos de 5, 7 u 11. El juego está en portugués.
 
-## 🎬 En acción
+No es oficial ni tiene relación con el sitio del juego.
 
-<p align="center"><img src="imagens/demo.gif" alt="🎬 En acción" width="360"></p>
+**[Instalar desde Greasy Fork](https://update.greasyfork.org/scripts/608305/100FZADA.user.js)** o [descargar la extensión en ZIP](https://github.com/foltzbr/100FZADA/archive/refs/heads/main.zip).
 
-## ✨ Qué hace
+## Qué hace
 
-| Parte | Cómo ayuda |
-|---|---|
-| 🔨 **Subasta** | Puja en el segundo que elijas, hasta el tope |
-| 🛡️ **Frenos** | Si no lee la posición no puja, y nunca compra fuera de posición |
-| 🔁 **Mercado y cambios** | Encuentra el cambio que más mejora tu equipo |
-| ✅ **Equipo revisado** | Revisa la alineación antes de cada partido |
-| 🧠 **Táctica en vivo** | Cambia la postura según marcador y minuto |
-| 📈 **Historial** | Ajusta el inicio de los partidos con tus resultados |
+- Puja en el segundo que elijas y se detiene en el tope.
+- No puja sin leer la posición, y nunca compra a nadie fuera de posición.
+- En la minisubasta y los cambios, señala el que más mejora tu equipo.
+- Antes del partido, muestra "Equipo revisado" o lo que está mal.
+- Durante el partido, cambia la postura según marcador y minuto.
+- El panel habla portugués, inglés y español.
 
-## 🗺️ El recorrido de una sala
+<br clear="right">
 
-```mermaid
-flowchart LR
-  A["Sala"] --> B["Subasta"] --> C["Minisubasta y cambios"] --> D["Equipo revisado"] --> E["Partido"] --> F["Historial"]
-  classDef volt fill:#d6ff2e,stroke:#0b0c09,color:#0b0c09;
-  class D volt;
-```
+## Instalar
 
-## Cómo descargar
+Elige una sola forma. Con las dos activas aparecen dos paneles.
 
-Elige **una** de las dos formas. No uses las dos a la vez o aparecerán dos paneles.
+### Con Tampermonkey (la más fácil)
 
-### Forma 1: Tampermonkey (la más fácil)
+1. Instala [Tampermonkey](https://www.tampermonkey.net/) o Violentmonkey. En Chrome, Edge y Brave, abre los detalles de la extensión y activa "Permitir secuencias de comandos de usuario" (o el "Modo de desarrollador" en `chrome://extensions`).
+2. Abre la [página en Greasy Fork](https://greasyfork.org/scripts/608305-100fzada) y haz clic en "Instalar este script".
+3. Recarga el juego. El panel aparece al entrar en una sala.
 
-1. Instala [Tampermonkey](https://www.tampermonkey.net/). En Chrome, Edge y Brave, abre los detalles de la extensión Tampermonkey y activa **Permitir secuencias de comandos de usuario** (o el **Modo de desarrollador** en `chrome://extensions`).
-2. Abre la **[página en Greasy Fork](https://greasyfork.org/scripts/608305-100fzada)** y haz clic en **Instalar este script** (o usa el [enlace directo](https://update.greasyfork.org/scripts/608305/100FZADA.user.js)).
-3. Abre o recarga el juego. El panel aparece al entrar en una sala.
+### Como extensión de Chrome
 
-También funciona con Violentmonkey.
-
-### Forma 2: extensión de Chrome
-
-1. [Descarga el ZIP](https://github.com/foltzbr/100FZADA/archive/refs/heads/main.zip) y descomprímelo.
-2. Abre `chrome://extensions` y activa el **Modo de desarrollador**.
-3. Haz clic en **Cargar descomprimida** y elige la carpeta `extensao`.
+1. [Descarga el ZIP](https://github.com/foltzbr/100FZADA/archive/refs/heads/main.zip) y descomprímelo en una carpeta que vayas a conservar.
+2. Abre `chrome://extensions` y activa el "Modo de desarrollador".
+3. Haz clic en "Cargar descomprimida" y elige la carpeta `extensao`.
 4. Recarga el juego.
 
-No borres ni muevas la carpeta después de instalar.
+## Usar
 
-## Cómo usar
+1. Entra en una sala. Para probar, elige "Treinar contra bots" (entrenar contra bots).
+2. Al empezar la subasta, con el equipo vacío, activa la Subasta automática.
+3. En "Pujar cuando falten", elige el segundo del reloj (por defecto 4).
+4. Antes de los partidos, activa la Formación automática y la Táctica automática.
+5. Mira tu equipo y haz clic tú en Pronto (listo).
 
-1. Entra en una sala. Para probar, usa **Treinar contra bots** (entrenar contra bots).
-2. Al empezar la subasta, con el equipo vacío, activa **Subasta automática** (la colocación y el pasar se activan con ella).
-3. En **Pujar cuando falten**, elige el segundo del reloj (de 1 a 10; por defecto 4).
-4. Antes de los partidos, activa **Formación automática** y **Táctica automática**.
-5. Revisa tu equipo y haz clic tú en **Pronto** (listo).
+## Los interruptores
 
-Todos los interruptores empiezan apagados y se reinician en cada sala. Con alguno encendido, una franja roja avisa.
+Todos empiezan apagados y se reinician en cada sala. Con alguno encendido, una franja roja avisa.
 
 | Interruptor | Qué hace |
 |---|---|
@@ -82,15 +61,13 @@ Todos los interruptores empiezan apagados y se reinician en cada sala. Con algun
 | Colocación automática | Pone al jugador ganado en un puesto |
 | Pasar automático | Pasa cuando la siguiente puja ya supera el tope |
 | Mercado automático | En la minisubasta, una puja por ronda a la mayor ganancia |
-| Cambios automáticos | Envía la mejor propuesta, **ofreciendo todo tu dinero** |
-| Formación automática | Revisa el equipo antes de cada partido y lo arregla si hace falta |
+| Cambios automáticos | Envía la mejor propuesta, ofreciendo todo tu dinero |
+| Formación automática | Revisa el equipo antes del partido y lo arregla si hace falta |
 | Táctica automática | Cambia la postura según marcador y minuto |
 
-## Antes de cada puja
+## Cómo gasta tu dinero
 
-- Si no puede leer la posición del jugador o los puestos libres, **no puja**.
-- **Nunca compra un jugador fuera de posición.**
-- Tope por jugador (sube en el último puesto o cuando quedan pocas oportunidades de gastar):
+El juego llena gratis los puestos que sobran, así que al principio solo va a por cracks y buenos porteros. Cada jugador tiene un tope, que sube en el último puesto o cuando quedan pocas oportunidades de gastar:
 
 | Equipo | De campo | Portero |
 |---|---|---|
@@ -98,28 +75,20 @@ Todos los interruptores empiezan apagados y se reinician en cada sala. Con algun
 | 7 (Kings) | R$ 70 | R$ 50 |
 | 11 | R$ 25 | R$ 18 |
 
-- Al principio solo va a por cracks y buenos porteros. El juego llena gratis los puestos que sobren.
-- En salas con **nota oculta** usa una clasificación propia basada en la vida real. **Nunca usa las notas ocultas del juego.** Los botones **Crack**, **Bueno** y **Flojo** ajustan a un jugador.
+En salas con nota oculta usa su propia clasificación, basada en la vida real, y nunca las notas ocultas del juego. Los botones Crack, Bueno y Flojo corrigen a un jugador.
 
 ## Antes de cada partido
 
-El panel muestra **Equipo revisado** o lo que está mal: fuera de posición, sin portero o hay una alineación mejor. Con la Formación automática activada, lo arregla. Lo que cambies a mano después se respeta.
-
-## Idioma
-
-Botones **PT**, **EN** y **ES** en la parte superior del panel.
+Busca jugadores fuera de posición, falta de portero y una alineación mejor. Con la Formación automática activada, lo arregla. Lo que cambies a mano después se respeta.
 
 ## Conviene saber
 
 - No promete victorias. Las reglas se ajustaron con subastas simuladas y partidas contra bots.
 - La clasificación de jugadores es una opinión y puede fallar, sobre todo en Kings.
 - Los automatismos gastan el dinero del juego y mueven tu equipo sin preguntar.
-- No hace clic en Listo, Empezar, Todo ni Salir, y no intenta ocultar que se está usando. Acuérdalo con tu sala.
-- Todo queda en tu navegador: no se envía nada fuera.
+- No hace clic en Listo, Empezar, Todo ni Salir, y no intenta ocultar que se usa. Acuérdalo con tu sala.
+- Nada sale de tu navegador.
 - Si el sitio del juego cambia, puede dejar de funcionar.
-- Proyecto sin relación con 100pracada.
-
-Guía completa (en portugués): [LEIA-ME](extensao/LEIA-ME.md).
 
 ## Para trabajar en el código
 
@@ -131,14 +100,12 @@ node --test "test/*.test.js"
 ```
 
 ```
-node ferramentas/simula.js              # subastas simuladas: 0.25 contra la actual
-node ferramentas/monta-userscript.js    # genera el userscript
+node ferramentas/simula.js
+node ferramentas/monta-userscript.js
 ```
 
-## 💚 ¿Te gusta?
-
-Deja una ⭐ en el repositorio y cuenta lo que falle en [Issues](https://github.com/foltzbr/100FZADA/issues).
+El primer comando ejecuta las pruebas. Los otros simulan subastas y generan el userscript. La guía completa, en portugués, está en [LEIA-ME](extensao/LEIA-ME.md).
 
 ## Licencia
 
-Código abierto: puedes usarlo, estudiarlo, cambiarlo y compartirlo gratis, manteniendo el crédito. **No se puede vender.** Licencia MIT con la condición *Commons Clause*: ver [LICENSE](LICENSE).
+Puedes usarlo, estudiarlo, cambiarlo y compartirlo gratis, manteniendo el crédito. No se puede vender. Licencia MIT con la condición Commons Clause: ver [LICENSE](LICENSE).

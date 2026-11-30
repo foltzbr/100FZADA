@@ -1,26 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 480" width="1280" height="480" role="img" aria-label="100FZADA: leilão, mercado, escalação e tática para o 100pracada">
   <style>
     text { font-family: Bahnschrift, 'Roboto Condensed', 'Arial Narrow', Arial, sans-serif; font-weight: 700; font-style: italic; }
-    .shirt { animation: bob 2.4s ease-in-out infinite; }
-    .s2 { animation-delay: .2s; } .s3 { animation-delay: .4s; } .s4 { animation-delay: .6s; }
-    .s5 { animation-delay: .8s; } .s6 { animation-delay: 1s; } .s7 { animation-delay: 1.2s; }
-    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-    .logo { animation: enter 1s cubic-bezier(.2, .9, .2, 1) both; }
-    .name { animation: enter 1s .18s cubic-bezier(.2, .9, .2, 1) both; }
-    @keyframes enter { from { transform: translateX(-90px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-    .word { opacity: 0; animation: word 10s infinite; }
-    .w2 { animation-delay: 2.5s; } .w3 { animation-delay: 5s; } .w4 { animation-delay: 7.5s; }
-    @keyframes word { 0% { opacity: 0; transform: translateY(18px); } 4%, 22% { opacity: 1; transform: translateY(0); } 25%, 100% { opacity: 0; transform: translateY(-18px); } }
-    .dot { animation: blink 1.1s steps(2) infinite; }
-    @keyframes blink { to { opacity: .15; } }
-    .ball { animation: pass 5s ease-in-out infinite; }
+    .ball { animation: pass 7s ease-in-out infinite; }
     @keyframes pass {
       0%, 100% { transform: translate(1040px, 430px); } 25% { transform: translate(965px, 350px); }
       50% { transform: translate(1040px, 250px); } 75% { transform: translate(1040px, 128px); }
     }
-    .shine { animation: sweep 4s ease-in-out infinite; }
-    @keyframes sweep { 0% { transform: translateX(-200px); } 55%, 100% { transform: translateX(520px); } }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .w1 { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .ball { animation: none; } }
   </style>
   <defs>
     <path id="kit" d="M-22 -37H-9L-5 -30H5L9 -37H22L44 -20L32 -1L22 -8V37H-22V-8L-32 -1L-44 -20Z"/>
@@ -39,30 +25,20 @@
   </g>
   <rect width="1280" height="10" fill="#d6ff2e"/>
 
-  <g class="logo">
-    <path d="M116 130H420L372 292H68Z" fill="#d6ff2e"/>
-    <g clip-path="url(#tag)"><path class="shine" d="M60 130H130L82 292H12Z" fill="#fff" opacity=".35"/></g>
-    <text x="238" y="266" font-size="156" text-anchor="middle" fill="#0b0c09">100</text>
-  </g>
-  <text class="name" x="440" y="266" font-size="130" fill="#f2eee1" textLength="330" lengthAdjust="spacingAndGlyphs">FZADA</text>
-
-  <g font-size="44" fill="#d6ff2e">
-    <text class="word w1" x="110" y="362">LEILÃO NO SEGUNDO CERTO</text>
-    <text class="word w2" x="110" y="362">MERCADO E TROCAS</text>
-    <text class="word w3" x="110" y="362">TIME CONFERIDO ANTES DO JOGO</text>
-    <text class="word w4" x="110" y="362">TÁTICA AO VIVO</text>
-  </g>
-  <circle class="dot" cx="86" cy="347" r="9" fill="#ff4a2f"/>
-  <text x="76" y="422" font-size="25" fill="#9b9e8c" textLength="670" lengthAdjust="spacingAndGlyphs">extensão de Chrome e userscript para o 100pracada  |  PT  EN  ES  |  by foltz</text>
+  <path d="M116 130H420L372 292H68Z" fill="#d6ff2e"/>
+  <text x="238" y="266" font-size="156" text-anchor="middle" fill="#0b0c09">100</text>
+  <text x="440" y="266" font-size="130" fill="#f2eee1" textLength="330" lengthAdjust="spacingAndGlyphs">FZADA</text>
+  <text x="90" y="366" font-size="42" fill="#d6ff2e">Leilão, mercado, escalação e tática</text>
+  <text x="80" y="420" font-size="28" fill="#9b9e8c">para o 100pracada, by foltz</text>
 
   <g text-anchor="middle" font-size="30" fill="#0b0c09">
-    <g transform="translate(1040 100)"><g class="shirt"><use href="#kit" fill="#d6ff2e"/><text y="14">9</text></g></g>
-    <g transform="translate(1040 205)"><g class="shirt s2"><use href="#kit" fill="#ffb000"/><text y="14">10</text></g></g>
-    <g transform="translate(915 232)"><g class="shirt s3"><use href="#kit" fill="#f2eee1"/><text y="14">11</text></g></g>
-    <g transform="translate(1165 232)"><g class="shirt s4"><use href="#kit" fill="#f2eee1"/><text y="14">7</text></g></g>
-    <g transform="translate(965 322)"><g class="shirt s5"><use href="#kit" fill="#f2eee1"/><text y="14">4</text></g></g>
-    <g transform="translate(1115 322)"><g class="shirt s6"><use href="#kit" fill="#f2eee1"/><text y="14">3</text></g></g>
-    <g transform="translate(1040 405)"><g class="shirt s7"><use href="#kit" fill="#f2eee1"/><text y="14">1</text></g></g>
+    <g transform="translate(1040 100)"><g><use href="#kit" fill="#d6ff2e"/><text y="14">9</text></g></g>
+    <g transform="translate(1040 205)"><g><use href="#kit" fill="#ffb000"/><text y="14">10</text></g></g>
+    <g transform="translate(915 232)"><g><use href="#kit" fill="#f2eee1"/><text y="14">11</text></g></g>
+    <g transform="translate(1165 232)"><g><use href="#kit" fill="#f2eee1"/><text y="14">7</text></g></g>
+    <g transform="translate(965 322)"><g><use href="#kit" fill="#f2eee1"/><text y="14">4</text></g></g>
+    <g transform="translate(1115 322)"><g><use href="#kit" fill="#f2eee1"/><text y="14">3</text></g></g>
+    <g transform="translate(1040 405)"><g><use href="#kit" fill="#f2eee1"/><text y="14">1</text></g></g>
   </g>
   <g class="ball" transform="translate(1040 430)"><circle r="11" fill="#fff" stroke="#0b0c09" stroke-width="3"/></g>
 </svg>
