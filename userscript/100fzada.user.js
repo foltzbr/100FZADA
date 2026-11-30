@@ -3,7 +3,7 @@
 // @name:en         100FZADA
 // @name:es         100FZADA
 // @namespace       https://github.com/foltzbr/100FZADA
-// @version         0.26.1
+// @version         0.27.0
 // @description     Ajudante não oficial do 100pracada: leilão, mercado, escalação e partida. Automáticos desligados por padrão.
 // @description:en  Unofficial helper for 100pracada: auction, market, lineup and match. Automations are off by default.
 // @description:es  Ayudante no oficial de 100pracada: subasta, mercado, alineación y partido. Automatismos apagados por defecto.
@@ -19,7 +19,7 @@
 // ==/UserScript==
 
 (function () {
-globalThis.PracadaVersion = '0.26.1';
+globalThis.PracadaVersion = '0.27.0';
 (function () {
   const FIT = { full: 1, near: 0.9, far: 0.5 };
   const MIN_STYLE_FIT = 80;
@@ -906,7 +906,15 @@ globalThis.PracadaVersion = '0.26.1';
     return true;
   }
 
+  const dockHeight = () => {
+    const dock = $('.dock');
+    if (!dock || getComputedStyle(dock).position !== 'fixed') return 0;
+    const box = dock.getBoundingClientRect();
+    return box.height ? Math.max(0, Math.round(window.innerHeight - box.top)) : 0;
+  };
+
   globalThis.PracadaPage = {
+    dockHeight,
     screen, guard, readSlots, formations, currentFormation, setFormation, swap, arrange,
     styles, styleName, currentStyle, setStyle, styleFit, currentPosture, setPosture, pass, rivalRating, live, competition, result, openFormation,
     size, duration, auction, bidOne, placement, place, market, marketBid, trades, sendOffer, styleText, rivalSquads, league, squadPositions,
@@ -1566,6 +1574,8 @@ globalThis.PracadaVersion = '0.26.1';
     ['FORMAÇÃO', 'FORMATION', 'FORMACIÓN'],
     ['formação {p}', 'formation {p}', 'formación {p}'],
     ['Time conferido', 'Team checked', 'Equipo revisado'],
+    ['Ligar auto', 'Auto on', 'Activar auto'],
+    ['Parar auto', 'Auto off', 'Parar auto'],
     ['Existe escalação melhor: {p}', 'A better lineup exists: {p}', 'Hay una alineación mejor: {p}'],
     ['Formação automática: {p}. Confira e confirme o Pronto.', 'Auto formation: {p}. Check it and confirm Ready.', 'Formación automática: {p}. Revisa y confirma Listo.'],
     ['Passar automático', 'Auto pass', 'Pasar automático'],
@@ -1710,6 +1720,8 @@ globalThis.PracadaVersion = '0.26.1';
   const MARKS_KEY = 'fzada.marks';
   const BID_KEY = 'fzada.bidat';
   const POS_KEY = 'fzada.pos';
+  const PHONE = '(max-width: 640px), (pointer: coarse) and (max-height: 500px)';
+  const QUICK = { leilao: 'auto', minileilao: 'auto-market' };
   const BID_CHOICES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   const TACTICAL = ['escalacao', 'campeonato', 'partida'];
   const POSTURES = ['Atacar', 'Equilibrado', 'Defender', 'Pressão total'];
@@ -1849,6 +1861,19 @@ globalThis.PracadaVersion = '0.26.1';
     .autos { display: flex; flex-wrap: wrap; gap: 6px; }
     .autos .switch { flex: 1 1 140px; gap: 6px; padding: 7px 8px; font-size: 11px; line-height: 1.2; }
     .autos .switch input { flex: none; }
+    .mini { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; text-transform: none; letter-spacing: 0; }
+    .box.phone { left: 6px; right: 6px; width: auto; max-width: none; font-size: 14px; }
+    .box.phone .shell { clip-path: none; }
+    .box.phone header { gap: 6px; padding: 6px 8px; }
+    .box.phone button { min-height: 40px; }
+    .box.phone .logo { font-size: 17px; }
+    .box.phone .toggle { width: 44px; margin-left: auto; font-size: 20px; }
+    .box.phone .body { max-height: 48vh; overscroll-behavior: contain; }
+    .box.phone .drag { cursor: default; touch-action: auto; }
+    .box.phone.closed .logo { font-size: 0; }
+    .box.phone.closed .logo b { font-size: 17px; }
+    .box.phone.closed .langs, .box.phone.closed .phase { display: none; }
+    .box.phone footer { padding: 4px 12px; }
     [hidden] { display: none !important; }
   `;
 
@@ -1857,6 +1882,8 @@ globalThis.PracadaVersion = '0.26.1';
       <div class="shell">
         <header class="drag">
           <span class="logo"><b>100</b>FZADA</span>
+          <button class="mini" hidden></button>
+          <button class="mini-auto" hidden></button>
           <span class="langs" role="group" aria-label="Idioma / Language"></span>
           <button class="toggle" title="Recolher" aria-label="Recolher">–</button>
         </header>
@@ -1917,6 +1944,7 @@ globalThis.PracadaVersion = '0.26.1';
 
     const el = (name) => root.querySelector(`.${name}`);
     const lock = createLock();
+    const compact = Boolean(globalThis.matchMedia?.(PHONE).matches);
     const R = globalThis.PracadaRanking;
     let marks = {};
     try {
@@ -2051,7 +2079,7 @@ globalThis.PracadaVersion = '0.26.1';
 
     function movable() {
       const box = el('box');
-      if (!box.style) return;
+      if (compact || !box.style) return;
       const put = (x, y) => {
         const left = Math.min(Math.max(0, x), Math.max(0, window.innerWidth - box.offsetWidth));
         const top = Math.min(Math.max(0, y), Math.max(0, window.innerHeight - 60));
@@ -2489,6 +2517,34 @@ globalThis.PracadaVersion = '0.26.1';
     };
 
     function refresh() {
+      render();
+      dock();
+    }
+
+    function dock() {
+      const closed = el('main-area').hidden;
+      const quick = compact ? QUICK[page.screen()] : null;
+      el('mini').hidden = !(compact && closed);
+      el('mini-auto').hidden = !quick;
+      if (!compact) return;
+      const check = el('warnings').hidden ? null : el('warnings').children[0]?.textContent;
+      const line = el('deal').hidden
+        ? check || el('result').textContent.split('\n')[0] || el('phase').textContent
+        : `${el('price').textContent}  ${el('status').textContent}`;
+      if (el('mini').textContent !== line) el('mini').textContent = line;
+      if (quick) write('mini-auto', el(quick).checked ? K('Parar auto') : K('Ligar auto'));
+      el('box').classList.toggle('closed', closed);
+      const box = el('box');
+      if (box.style) box.style.bottom = `${(page.dockHeight?.() ?? 0) + 6}px`;
+    }
+
+    function setOpen(open) {
+      el('main-area').hidden = !open;
+      el('toggle').textContent = open ? '–' : '+';
+      refresh();
+    }
+
+    function render() {
       const screen = page.screen();
       const auction = screen === 'leilao';
       const market = screen === 'minileilao';
@@ -2684,9 +2740,14 @@ globalThis.PracadaVersion = '0.26.1';
       refresh();
     });
     for (const name of ['auto-place', 'auto-pass', 'auto-market', 'auto-formation', 'auto-tactic', 'auto-trade']) el(name).addEventListener('change', refresh);
-    el('toggle').addEventListener('click', () => {
-      el('main-area').hidden = !el('main-area').hidden;
-      el('toggle').textContent = el('main-area').hidden ? '+' : '–';
+    el('toggle').addEventListener('click', () => setOpen(el('main-area').hidden));
+    el('mini').addEventListener('click', () => setOpen(true));
+    el('mini-auto').addEventListener('click', () => {
+      const quick = QUICK[page.screen()];
+      if (!quick) return;
+      el(quick).checked = !el(quick).checked;
+      if (quick === 'auto') el('auto-place').checked = el('auto-pass').checked = el('auto').checked;
+      refresh();
     });
     el('langs').replaceChildren(...I.languages.map((code) => {
       const choice = button('', code.toUpperCase(), () => setLanguage(code));
@@ -2698,7 +2759,12 @@ globalThis.PracadaVersion = '0.26.1';
     el('credit').textContent = version ? `by foltz · ${version}` : 'by foltz';
 
     movable();
-    new MutationObserver(() => { auctionTick(); marketTick(); })
+    if (compact) {
+      el('box').classList.add('phone');
+      el('main-area').hidden = true;
+      el('toggle').textContent = '+';
+    }
+    new MutationObserver(() => { auctionTick(); marketTick(); dock(); })
       .observe(document.body, { subtree: true, childList: true, characterData: true });
     translateStatic();
     refresh();

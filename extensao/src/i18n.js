@@ -142,6 +142,8 @@
     ['FORMAÇÃO', 'FORMATION', 'FORMACIÓN'],
     ['formação {p}', 'formation {p}', 'formación {p}'],
     ['Time conferido', 'Team checked', 'Equipo revisado'],
+    ['Ligar auto', 'Auto on', 'Activar auto'],
+    ['Parar auto', 'Auto off', 'Parar auto'],
     ['Existe escalação melhor: {p}', 'A better lineup exists: {p}', 'Hay una alineación mejor: {p}'],
     ['Formação automática: {p}. Confira e confirme o Pronto.', 'Auto formation: {p}. Check it and confirm Ready.', 'Formación automática: {p}. Revisa y confirma Listo.'],
     ['Passar automático', 'Auto pass', 'Pasar automático'],

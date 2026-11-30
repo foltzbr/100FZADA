@@ -475,7 +475,15 @@
     return true;
   }
 
+  const dockHeight = () => {
+    const dock = $('.dock');
+    if (!dock || getComputedStyle(dock).position !== 'fixed') return 0;
+    const box = dock.getBoundingClientRect();
+    return box.height ? Math.max(0, Math.round(window.innerHeight - box.top)) : 0;
+  };
+
   globalThis.PracadaPage = {
+    dockHeight,
     screen, guard, readSlots, formations, currentFormation, setFormation, swap, arrange,
     styles, styleName, currentStyle, setStyle, styleFit, currentPosture, setPosture, pass, rivalRating, live, competition, result, openFormation,
     size, duration, auction, bidOne, placement, place, market, marketBid, trades, sendOffer, styleText, rivalSquads, league, squadPositions,

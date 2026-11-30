@@ -325,3 +325,59 @@ t('conferência: arrumação interrompida é tentada de novo', async () => {
   await game.redraw();
   a.equal(game.state.moves, 1);
 });
+
+const phone = { matchMedia: () => ({ matches: true }) };
+const table = { screen: () => 'leilao', placement: () => null, auction: () => ({ ...lot, name: 'Harry Kane', league: 'eu' }), bidOne: () => true, dockHeight: () => 121 };
+
+t('computador: o painel abre como antes, sem a barra do celular', () => {
+  const ui = load(table);
+  a.equal(ui.el('main-area').hidden, false);
+  a.equal(ui.el('mini').hidden, true);
+  a.equal(ui.el('mini-auto').hidden, true);
+});
+
+t('celular: começa recolhido e a barra mostra o teto', () => {
+  const ui = load(table, phone);
+  a.equal(ui.el('main-area').hidden, true);
+  a.equal(ui.el('mini').hidden, false);
+  a.match(ui.el('mini').textContent, /^R\$ \d+ {2}Vale cobrir/);
+});
+
+t('celular: tocar na barra abre o painel e o botão recolhe de novo', () => {
+  const ui = load(table, phone);
+  ui.el('mini').click();
+  a.equal(ui.el('main-area').hidden, false);
+  a.equal(ui.el('mini').hidden, true);
+  ui.el('toggle').click();
+  a.equal(ui.el('main-area').hidden, true);
+});
+
+t('celular: o botão da barra liga e desliga o leilão automático inteiro', () => {
+  const ui = load(table, phone);
+  a.equal(ui.el('mini-auto').textContent, 'Ligar auto');
+  ui.el('mini-auto').click();
+  a.deepEqual(['auto', 'auto-place', 'auto-pass'].map((n) => ui.el(n).checked), [true, true, true]);
+  a.equal(ui.el('mini-auto').textContent, 'Parar auto');
+  ui.el('mini-auto').click();
+  a.deepEqual(['auto', 'auto-place', 'auto-pass'].map((n) => ui.el(n).checked), [false, false, false]);
+});
+
+t('celular: a barra fica acima dos botões de lance do jogo', () => {
+  const ui = load(table, phone);
+  ui.el('box').style = {};
+  ui.el('mini').click();
+  a.equal(ui.el('box').style.bottom, '127px');
+});
+
+t('celular: antes do jogo a barra mostra o resultado da conferência', async () => {
+  const slots = [{ name: 'G', short: 'G', pos: 'GOL', rating: 80, fit: 'full' }];
+  const ui = load({
+    screen: () => 'escalacao', guard() {}, readSlots: () => slots, formations: () => ['1-1-2'], currentFormation: () => '1-1-2',
+    currentPosture: () => 'Equilibrado', currentStyle: () => 'balanced', styles: () => ['balanced'], styleName: () => 'Jogo equilibrado',
+    squadPositions: async () => new Map([['G', ['GOL']]]), rivalRating: () => 80,
+  }, phone);
+  await pause();
+  ui.el('toggle').click();
+  ui.el('toggle').click();
+  a.equal(ui.el('mini').textContent, 'Time conferido');
+});

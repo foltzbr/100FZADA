@@ -2,7 +2,7 @@
 
 <img src="imagens/capa-animada.svg" alt="100FZADA" width="100%">
 
-<a href="https://github.com/foltzbr/100FZADA/releases"><img src="https://img.shields.io/badge/version-0.26.1-0b0c09?style=flat-square&labelColor=555" alt="version 0.26.1"></a>
+<a href="https://github.com/foltzbr/100FZADA/releases"><img src="https://img.shields.io/badge/version-0.27.0-0b0c09?style=flat-square&labelColor=555" alt="version 0.27.0"></a>
 <a href="https://www.tampermonkey.net/"><img src="https://img.shields.io/badge/platform-Tampermonkey-d9682f?style=flat-square&labelColor=555" alt="platform Tampermonkey"></a>
 <a href="https://greasyfork.org/scripts/608305-100fzada"><img src="https://img.shields.io/badge/install-GreasyFork-5fa80f?style=flat-square&labelColor=555" alt="install from Greasy Fork"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT_%2B_Commons_Clause-ffb000?style=flat-square&labelColor=555" alt="MIT license with Commons Clause"></a>
@@ -42,6 +42,20 @@ Pick one way only. With both enabled you get two panels.
 2. Open `chrome://extensions` and turn on "Developer mode".
 3. Click "Load unpacked" and choose the `extensao` folder.
 4. Reload the game.
+
+## On your phone
+
+<img src="imagens/celular.png" alt="The game on a phone with the 100FZADA bar above the bid buttons" align="right" width="220">
+
+On a phone the panel becomes a slim bar above the bid buttons, showing the player limit and a button to turn automation on. Tap it to open the full panel.
+
+1. In Kiwi Browser, download [100fzada-celular.zip](https://github.com/foltzbr/100FZADA/releases/latest/download/100fzada-celular.zip). Do not unzip it.
+2. Open the menu, go to Extensions, turn on developer mode, tap "+ (from .zip/.crx/.user.js)" and pick the file.
+3. Reload the game.
+
+Kiwi stopped receiving updates in 2025. If it fails, Firefox for Android with Tampermonkey installs the same script from Greasy Fork. Keep the screen on and the game open: in the background the phone pauses the extension.
+
+<br clear="right">
 
 ## Use
 

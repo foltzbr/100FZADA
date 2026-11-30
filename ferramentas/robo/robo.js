@@ -96,7 +96,13 @@ const STEP = `(() => {
   const report = { league, size, timeline: [], team: null, history: [], log: null, credit: '' };
   try {
     const page = await connect();
-    await sleep(4000);
+    if (process.env.CELULAR) {
+      await page.send('Emulation.setDeviceMetricsOverride', { width: 393, height: 780, deviceScaleFactor: 2, mobile: true });
+      await page.send('Emulation.setTouchEmulationEnabled', { enabled: true });
+      await page.send('Network.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36' });
+      await page.send('Page.reload');
+    }
+    await sleep(6000);
     const click = async (text, nth = 0) => {
       const ok = await page.run(`(() => { const b = [...document.querySelectorAll('button')].filter((x) => x.innerText.replace(/\\s+/g, ' ').trim().startsWith(${JSON.stringify(text)}) && !x.disabled)[${nth}]; b?.click(); return Boolean(b); })()`);
       await sleep(700);
@@ -130,11 +136,20 @@ const STEP = `(() => {
       fs.writeFileSync(path.join(process.env.FOTOS, `${name}.png`), Buffer.from(result.data, 'base64'));
       taken.add(name);
     };
+    const screens = new Set();
+    const full = async (name) => {
+      if (!process.env.TELAS || screens.has(name)) return;
+      screens.add(name);
+      const { result } = await page.send('Page.captureScreenshot', { format: 'png' });
+      fs.mkdirSync(process.env.TELAS, { recursive: true });
+      fs.writeFileSync(path.join(process.env.TELAS, name + '.png'), Buffer.from(result.data, 'base64'));
+    };
     const started = Date.now();
     let last = '';
     while (Date.now() - started < 30 * 60000) {
       await sleep(2000);
       const s = JSON.parse(await page.run(STEP));
+      if (s.screen !== 'leilao' || /^R[$]/.test(s.price)) await full(s.screen);
       if (s.screen !== 'leilao') {
         const line = [s.screen, s.round, s.formation, s.posture, s.warnings, s.result.replace(/\n/g, ' / ')].join(' | ');
         const key = [s.screen, s.round, s.formation, s.posture, s.warnings].join('|');

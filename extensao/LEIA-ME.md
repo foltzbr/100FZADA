@@ -160,3 +160,7 @@ node ferramentas/simula.js
 ## Licença
 
 Código aberto para usar, mudar e compartilhar de graça. **Proibido vender.** MIT com Commons Clause: veja o arquivo [LICENSE](../LICENSE).
+
+## No celular
+
+Em telas pequenas o painel vira uma barra acima dos botões do jogo, com o teto do jogador e um botão para ligar o automático. Toque na barra para abrir o painel inteiro. No Kiwi Browser, carregue o arquivo `100fzada-celular.zip` da release. Com a tela apagada ou o navegador em segundo plano a extensão para.

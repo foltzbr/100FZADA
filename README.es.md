@@ -2,7 +2,7 @@
 
 <img src="imagens/capa-animada.svg" alt="100FZADA" width="100%">
 
-<a href="https://github.com/foltzbr/100FZADA/releases"><img src="https://img.shields.io/badge/version-0.26.1-0b0c09?style=flat-square&labelColor=555" alt="version 0.26.1"></a>
+<a href="https://github.com/foltzbr/100FZADA/releases"><img src="https://img.shields.io/badge/version-0.27.0-0b0c09?style=flat-square&labelColor=555" alt="version 0.27.0"></a>
 <a href="https://www.tampermonkey.net/"><img src="https://img.shields.io/badge/platform-Tampermonkey-d9682f?style=flat-square&labelColor=555" alt="platform Tampermonkey"></a>
 <a href="https://greasyfork.org/scripts/608305-100fzada"><img src="https://img.shields.io/badge/install-GreasyFork-5fa80f?style=flat-square&labelColor=555" alt="install from Greasy Fork"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT_%2B_Commons_Clause-ffb000?style=flat-square&labelColor=555" alt="licencia MIT con Commons Clause"></a>
@@ -42,6 +42,20 @@ Elige una sola forma. Con las dos activas aparecen dos paneles.
 2. Abre `chrome://extensions` y activa el "Modo de desarrollador".
 3. Haz clic en "Cargar descomprimida" y elige la carpeta `extensao`.
 4. Recarga el juego.
+
+## En el celular
+
+<img src="imagens/celular.png" alt="El juego en el celular con la barra de 100FZADA sobre los botones de puja" align="right" width="220">
+
+En el celular el panel se convierte en una barra fina sobre los botones de puja, con el tope del jugador y un botón para activar el automático. Tócala para abrir el panel completo.
+
+1. En Kiwi Browser, descarga [100fzada-celular.zip](https://github.com/foltzbr/100FZADA/releases/latest/download/100fzada-celular.zip). No lo descomprimas.
+2. Abre el menú, entra en Extensiones, activa el modo de desarrollador, toca "+ (from .zip/.crx/.user.js)" y elige el archivo.
+3. Recarga el juego.
+
+Kiwi dejó de actualizarse en 2025. Si falla, Firefox para Android con Tampermonkey instala el mismo script desde Greasy Fork. Mantén la pantalla encendida y el juego abierto: en segundo plano el celular pausa la extensión.
+
+<br clear="right">
 
 ## Usar
 

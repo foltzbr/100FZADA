@@ -2,7 +2,7 @@ Português (Brasil) | [English](README.en.md) | [Español](README.es.md)
 
 <img src="imagens/capa-animada.svg" alt="100FZADA" width="100%">
 
-<a href="https://github.com/foltzbr/100FZADA/releases"><img src="https://img.shields.io/badge/version-0.26.1-0b0c09?style=flat-square&labelColor=555" alt="version 0.26.1"></a>
+<a href="https://github.com/foltzbr/100FZADA/releases"><img src="https://img.shields.io/badge/version-0.27.0-0b0c09?style=flat-square&labelColor=555" alt="version 0.27.0"></a>
 <a href="https://www.tampermonkey.net/"><img src="https://img.shields.io/badge/platform-Tampermonkey-d9682f?style=flat-square&labelColor=555" alt="platform Tampermonkey"></a>
 <a href="https://greasyfork.org/scripts/608305-100fzada"><img src="https://img.shields.io/badge/install-GreasyFork-5fa80f?style=flat-square&labelColor=555" alt="install from Greasy Fork"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT_%2B_Commons_Clause-ffb000?style=flat-square&labelColor=555" alt="licença MIT com Commons Clause"></a>
@@ -42,6 +42,20 @@ Escolha um jeito só. Com os dois ligados aparecem dois painéis.
 2. Abra `chrome://extensions` e ligue o "Modo do desenvolvedor".
 3. Clique em "Carregar sem compactação" e escolha a pasta `extensao`.
 4. Recarregue o jogo.
+
+## No celular
+
+<img src="imagens/celular.png" alt="O jogo no celular com a barra do 100FZADA acima dos botões de lance" align="right" width="220">
+
+No celular o painel vira uma barra fina acima dos botões de lance, com o teto do jogador e um botão para ligar o automático. Toque nela para abrir o painel inteiro.
+
+1. No Kiwi Browser, baixe o [100fzada-celular.zip](https://github.com/foltzbr/100FZADA/releases/latest/download/100fzada-celular.zip). Não descompacte.
+2. Abra o menu, vá em Extensões, ligue o modo do desenvolvedor, toque em "+ (from .zip/.crx/.user.js)" e escolha o arquivo.
+3. Recarregue o jogo.
+
+O Kiwi parou de receber atualizações em 2025. Se der problema, o Firefox para Android com o Tampermonkey instala o mesmo script do Greasy Fork. Mantenha a tela ligada e o jogo aberto: em segundo plano o celular pausa a extensão.
+
+<br clear="right">
 
 ## Usar
 

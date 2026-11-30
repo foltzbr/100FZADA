@@ -4,6 +4,8 @@
   const MARKS_KEY = 'fzada.marks';
   const BID_KEY = 'fzada.bidat';
   const POS_KEY = 'fzada.pos';
+  const PHONE = '(max-width: 640px), (pointer: coarse) and (max-height: 500px)';
+  const QUICK = { leilao: 'auto', minileilao: 'auto-market' };
   const BID_CHOICES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   const TACTICAL = ['escalacao', 'campeonato', 'partida'];
   const POSTURES = ['Atacar', 'Equilibrado', 'Defender', 'Pressão total'];
@@ -143,6 +145,19 @@
     .autos { display: flex; flex-wrap: wrap; gap: 6px; }
     .autos .switch { flex: 1 1 140px; gap: 6px; padding: 7px 8px; font-size: 11px; line-height: 1.2; }
     .autos .switch input { flex: none; }
+    .mini { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; text-transform: none; letter-spacing: 0; }
+    .box.phone { left: 6px; right: 6px; width: auto; max-width: none; font-size: 14px; }
+    .box.phone .shell { clip-path: none; }
+    .box.phone header { gap: 6px; padding: 6px 8px; }
+    .box.phone button { min-height: 40px; }
+    .box.phone .logo { font-size: 17px; }
+    .box.phone .toggle { width: 44px; margin-left: auto; font-size: 20px; }
+    .box.phone .body { max-height: 48vh; overscroll-behavior: contain; }
+    .box.phone .drag { cursor: default; touch-action: auto; }
+    .box.phone.closed .logo { font-size: 0; }
+    .box.phone.closed .logo b { font-size: 17px; }
+    .box.phone.closed .langs, .box.phone.closed .phase { display: none; }
+    .box.phone footer { padding: 4px 12px; }
     [hidden] { display: none !important; }
   `;
 
@@ -151,6 +166,8 @@
       <div class="shell">
         <header class="drag">
           <span class="logo"><b>100</b>FZADA</span>
+          <button class="mini" hidden></button>
+          <button class="mini-auto" hidden></button>
           <span class="langs" role="group" aria-label="Idioma / Language"></span>
           <button class="toggle" title="Recolher" aria-label="Recolher">–</button>
         </header>
@@ -211,6 +228,7 @@
 
     const el = (name) => root.querySelector(`.${name}`);
     const lock = createLock();
+    const compact = Boolean(globalThis.matchMedia?.(PHONE).matches);
     const R = globalThis.PracadaRanking;
     let marks = {};
     try {
@@ -345,7 +363,7 @@
 
     function movable() {
       const box = el('box');
-      if (!box.style) return;
+      if (compact || !box.style) return;
       const put = (x, y) => {
         const left = Math.min(Math.max(0, x), Math.max(0, window.innerWidth - box.offsetWidth));
         const top = Math.min(Math.max(0, y), Math.max(0, window.innerHeight - 60));
@@ -783,6 +801,34 @@
     };
 
     function refresh() {
+      render();
+      dock();
+    }
+
+    function dock() {
+      const closed = el('main-area').hidden;
+      const quick = compact ? QUICK[page.screen()] : null;
+      el('mini').hidden = !(compact && closed);
+      el('mini-auto').hidden = !quick;
+      if (!compact) return;
+      const check = el('warnings').hidden ? null : el('warnings').children[0]?.textContent;
+      const line = el('deal').hidden
+        ? check || el('result').textContent.split('\n')[0] || el('phase').textContent
+        : `${el('price').textContent}  ${el('status').textContent}`;
+      if (el('mini').textContent !== line) el('mini').textContent = line;
+      if (quick) write('mini-auto', el(quick).checked ? K('Parar auto') : K('Ligar auto'));
+      el('box').classList.toggle('closed', closed);
+      const box = el('box');
+      if (box.style) box.style.bottom = `${(page.dockHeight?.() ?? 0) + 6}px`;
+    }
+
+    function setOpen(open) {
+      el('main-area').hidden = !open;
+      el('toggle').textContent = open ? '–' : '+';
+      refresh();
+    }
+
+    function render() {
       const screen = page.screen();
       const auction = screen === 'leilao';
       const market = screen === 'minileilao';
@@ -978,9 +1024,14 @@
       refresh();
     });
     for (const name of ['auto-place', 'auto-pass', 'auto-market', 'auto-formation', 'auto-tactic', 'auto-trade']) el(name).addEventListener('change', refresh);
-    el('toggle').addEventListener('click', () => {
-      el('main-area').hidden = !el('main-area').hidden;
-      el('toggle').textContent = el('main-area').hidden ? '+' : '–';
+    el('toggle').addEventListener('click', () => setOpen(el('main-area').hidden));
+    el('mini').addEventListener('click', () => setOpen(true));
+    el('mini-auto').addEventListener('click', () => {
+      const quick = QUICK[page.screen()];
+      if (!quick) return;
+      el(quick).checked = !el(quick).checked;
+      if (quick === 'auto') el('auto-place').checked = el('auto-pass').checked = el('auto').checked;
+      refresh();
     });
     el('langs').replaceChildren(...I.languages.map((code) => {
       const choice = button('', code.toUpperCase(), () => setLanguage(code));
@@ -992,7 +1043,12 @@
     el('credit').textContent = version ? `by foltz · ${version}` : 'by foltz';
 
     movable();
-    new MutationObserver(() => { auctionTick(); marketTick(); })
+    if (compact) {
+      el('box').classList.add('phone');
+      el('main-area').hidden = true;
+      el('toggle').textContent = '+';
+    }
+    new MutationObserver(() => { auctionTick(); marketTick(); dock(); })
       .observe(document.body, { subtree: true, childList: true, characterData: true });
     translateStatic();
     refresh();
